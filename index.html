@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Isis</title>
+<meta name="claude:search" content="Una dedicatoria romántica e interactiva para Isis, en tonos morados con una galaxia animada y botones de estilo Minecraft. Tiene un hilo rojo que se desenreda, cien bloques con cosas bonitas, flores, sushi y la perrita Nanami, y acompaña la canción Somos.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="galaxia" aria-hidden="true"></canvas>
+<div id="cielo" aria-hidden="true"></div>
+<div id="entrada"><h1>Isis</h1><p>Tengo algo para ti. Sube el volumen.</p><button class="mc" id="entrar">Entrar 💜</button></div>
+<main style="position:relative;z-index:1;overflow:hidden">
+<section id="inicio">
+  <p>Una pequeña historia hecha solo para ti</p>
+  <h1>Isis</h1>
+  <div class="ramo" id="ramo"></div>
+  <p id="carta0">Te dedico esta canción. Elige por dónde empezar.</p>
+  <div id="musica"><div id="yt"></div></div>
+<nav aria-label="Menú">
+    <a class="mc ancho" href="#somos">Somos</a>
+    <a class="mc" href="#jardin-s">Flores</a><a class="mc" href="#sushi">Sushi</a>
+    <a class="mc" href="#perrita">Nanami</a><a class="mc" href="#hilo">Hilo rojo</a>
+    <a class="mc" href="#heroe">Tu héroe</a><a class="mc" href="#cien">100 cosas</a>
+    <a class="mc ancho" href="#final">Mi carta</a>
+  </nav>
+</section>
+
+<section id="somos">
+  <div id="luna" aria-hidden="true"></div>
+  <h2>Somos</h2>
+  <div id="verso" aria-live="polite"></div>
+  <div class="puntos" id="puntos"></div>
+  <div class="fila"><button id="sig">Siguiente</button><button class="sec" id="auto">▶ Pasar solo</button></div>
+</section>
+
+<section id="jardin-s">
+  <h2>Tu jardín</h2>
+  <p>Toca cada flor. Todas guardan algo para ti.</p>
+  <div class="jardin" id="jardin"></div>
+  <p class="msg" id="msgFlor" aria-live="polite"></p>
+</section>
+
+<section id="sushi">
+  <h2>Una cena de sushi</h2>
+  <p>Cada pieza trae una razón por la que te quiero.</p>
+  <div class="barra" id="barra"></div>
+  <p class="msg" id="msgSushi" aria-live="polite">0 de 5 piezas</p>
+</section>
+
+<section id="perrita">
+  <h2>Nanami quiere saludarte</h2>
+  <p>Acaríciala.</p>
+  <button id="nanami" aria-label="Acariciar a Nanami"><img src="img/nanami.jpg" alt="Nanami con sus moñitos rosados"></button>
+  <p class="msg" id="msgPerro" aria-live="polite">Nanami mueve la cola esperándote.</p>
+</section>
+
+<section id="hilo">
+  <h2>El hilo rojo</h2>
+  <p>Cuenta una leyenda de Asia oriental que un hilo rojo invisible une a dos personas destinadas a encontrarse. Puede enredarse o estirarse, pero no se rompe.</p>
+  <p><strong>Arrastra el hilo para desenredarlo. Estíralo todo lo que quieras.</strong></p>
+  <canvas id="lienzo" width="720" height="840" aria-label="Hilo rojo entre tú y yo"></canvas>
+  <div class="fila"><button class="mc" id="ayuda">Desenredar un poco</button><button class="mc" id="otra">Enredar otra vez</button></div>
+  <p class="msg" id="msgHilo" aria-live="polite">El hilo está enredado.</p>
+</section>
+
+<section id="heroe">
+  <h2>Soy tu Spider-Man</h2>
+  <p>Siempre estaré para salvarte y nunca te dejaré sola. Pruébalo: deja caer el corazón y atrápalo.</p>
+  <div id="torre"><i id="red"></i><span id="cae">💜<b>Isis</b></span></div>
+  <button class="mc" id="salto">Dejar caer</button>
+  <p class="msg" id="msgHeroe" aria-live="polite">Aquí estoy, pendiente de ti.</p>
+</section>
+
+<section id="cien">
+  <h2>100 cosas que me gustan de ti</h2>
+  <p>Y por las que me gustas. Pica cada bloque para descubrirla.</p>
+  <p class="msg" id="msgCien" aria-live="polite">Elige un bloque.</p>
+  <div id="bloques"></div>
+  <p id="cuenta">0 de 100</p>
+  <button class="mc" id="todas">Ver la lista completa</button>
+  <ol id="lista" hidden></ol>
+</section>
+
+<section id="estrellas">
+  <h2>Une las estrellas</h2>
+  <p>Tócalas en orden, del 1 al 8.</p>
+  <svg id="mapa" viewBox="0 0 300 280"><path id="trazo" d=""/></svg>
+  <p class="msg" id="msgCielo" aria-live="polite">Hay algo escondido en el cielo.</p>
+</section>
+
+<section id="cuanto">
+  <h2>¿Cuánto te quiero?</h2>
+  <p>Mantén presionado el corazón para descubrirlo.</p>
+  <button id="pulso" aria-label="Mantener presionado">💜</button>
+  <p class="msg" id="msgPulso" aria-live="polite">0 %</p>
+</section>
+
+<section id="caja">
+  <h2>Caja de música</h2>
+  <p>Toca las teclas y compón una melodía para Nanami.</p>
+  <div class="teclas" id="teclas"></div>
+</section>
+
+<section id="final">
+  <h2>Y para terminar…</h2>
+  <p>Sé que te gusta Inuyasha y sus historias de amor que resisten el tiempo. Yo quiero escribir la nuestra.</p>
+  <button id="abrir" style="margin-top:20px">💌 Abrir mi carta</button>
+  <div id="carta" hidden>
+    <p><strong>Mi Isis:</strong></p>
+    <p>Quise juntar en un solo lugar las cosas que te hacen sonreír: tu morado, tus flores, el sushi, Nanami y una canción que hoy te dedico.</p>
+    <p>Pero lo que más quería decirte no cabe en ningún dibujo. Me gusta quién soy cuando estoy contigo, y me gusta la idea de seguir descubriéndote, en los días bonitos y en los enredados.</p>
+    <p>Gracias por ser mi lugar. Te quiero.</p>
+    <p class="firma">Con todo mi amor 💜</p>
+  </div>
+</section>
+</main>
+<script src="cosas.js"></script>
+<script src="script.js"></script>
+<script src="cancion.js"></script>
+</body>
+</html>
